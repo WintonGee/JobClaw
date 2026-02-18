@@ -1,0 +1,228 @@
+{
+  "profile": {
+    "personal": {
+      "full_name": "Winton Gee",
+      "email": "wintongee@gmail.com",
+      "phone": "415-806-3004",
+      "location": {
+        "city": "San Francisco",
+        "state": "CA",
+        "country": "USA"
+      },
+      "linkedin_url": "https://linkedin.com/in/wintongee",
+      "portfolio_url": "https://wintongee.com",
+      "github_url": null
+    },
+
+    "work_authorization": {
+      "authorized_to_work_us": true,
+      "requires_visa_sponsorship": false,
+      "has_security_clearance": false,
+      "willing_to_relocate": false,
+      "open_to_remote": true
+    },
+
+    "experience": {
+      "years_total": 4,
+      "current_title": "Software Engineer",
+      "current_company": "Mercor",
+      "industry": "Technology",
+      "specializations": [
+        "Full Stack Development",
+        "AI/ML Engineering",
+        "Backend Development",
+        "Mobile Development"
+      ],
+      "work_history": [
+        {
+          "title": "Software Engineer",
+          "company": "Mercor",
+          "location": "San Francisco, CA",
+          "dates": "July 2025 - Present",
+          "highlights": [
+            "Contracted on 7 SWE projects for leading AI frontier labs, writing and reviewing code examples to generate high-quality training data for state-of-the-art coding models",
+            "Served as QA reviewer, auditing submissions from peer contractors, ensuring strict high quality data standards",
+            "95% task acceptance rate, earning 8 performance bonuses for data quality and technical accuracy",
+            "Rapidly adapted across diverse evaluation frameworks for AI training data"
+          ]
+        },
+        {
+          "title": "Founder",
+          "company": "CoChat.io",
+          "location": "San Francisco, CA",
+          "dates": "April 2025 - Present",
+          "highlights": [
+            "Led a team of 3 across engineering, marketing, and sales, driving product vision and development from 0 to 1",
+            "Launched MVP in TypeScript/React with PostgreSQL + Supabase backend, shipping core features to 15 test users",
+            "Resolved critical architectural roadblocks by maintaining a continuous learning workflow and prototyping solutions"
+          ]
+        },
+        {
+          "title": "Software Engineer Intern",
+          "company": "Ricoh USA, Inc.",
+          "location": "Duluth, GA",
+          "dates": "June 2023 - September 2023",
+          "highlights": [
+            "Built scalable AWS Lambda microservices in Python, automating processing of 150M+ USPS data points",
+            "Ensured 100% data consistency by aligning 29 database schemas with Azure DevOps documentation via MySQL"
+          ]
+        },
+        {
+          "title": "Software Engineer",
+          "company": "Tribot LLC",
+          "location": "San Francisco, CA",
+          "dates": "March 2020 - September 2022",
+          "highlights": [
+            "Delivered a 99.9% uptime automation suite enabling a #2 Global Ranking against 200,000 daily active users",
+            "Engineered a high-frequency Java autonomous agent using Finite State Machines (FSM) to process complex real-time game states with sub-50ms latency"
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "Paper Invoice",
+          "tech": "React Native, iOS",
+          "url": "PaperInvoice.app",
+          "highlights": [
+            "Shipped an offline-first iOS utility for remote contractors, concept to App Store approval in 7 days using AI-native workflow",
+            "Achieved Daily Pick on Preseedme, 42 active users in Week 1 via organic growth"
+          ]
+        },
+        {
+          "name": "Games Ad Free",
+          "tech": "TypeScript, Cloudflare",
+          "url": "GamesAdFree.com",
+          "highlights": [
+            "Bootstrapped a gaming platform to 4,000+ monthly unique visitors with zero marketing spend"
+          ]
+        }
+      ]
+    },
+
+    "education": {
+      "degrees": [
+        {
+          "degree": "Bachelor of Science",
+          "field": "Computer Science",
+          "university": "California Polytechnic State University, San Luis Obispo",
+          "dates": "September 2022 - June 2024"
+        },
+        {
+          "degree": "Associate of Science",
+          "field": "Computer Science, Engineering, Data Science, Science and Math",
+          "university": "City College of San Francisco",
+          "dates": "August 2019 - May 2022"
+        }
+      ]
+    },
+
+    "skills": {
+      "programming_languages": ["Python", "TypeScript", "JavaScript", "Java", "SQL"],
+      "frameworks": ["React", "React Native", "Node.js"],
+      "infrastructure": ["AWS Lambda", "AWS CloudWatch", "AWS DynamoDB", "AWS S3", "PostgreSQL", "Supabase", "Cloudflare"],
+      "ai_tools": ["OpenAI", "Gemini", "RAG", "Claude Code", "Cursor", "Antigravity"],
+      "certifications": ["Google AI Essentials (2025)", "IBM AI Essentials V2 (2025)"],
+      "soft_skills": ["Technical Leadership", "0-to-1 Product Development", "Cross-functional Team Management", "AI-native Development"]
+    },
+
+    "preferences": {
+      "job_types": ["full-time"],
+      "work_arrangement": ["remote", "hybrid", "on-site"],
+      "salary_expectations": {
+        "minimum": 100000,
+        "currency": "USD",
+        "period": "annual"
+      },
+      "preferred_company_sizes": ["startup", "mid-size", "enterprise"],
+      "industries_of_interest": ["Technology", "AI/ML", "SaaS", "Fintech", "Developer Tools"]
+    },
+
+    "documents": {
+      "resume_path": "/Users/wintongee/Desktop/Projects/JobClaw/Winton_Gee_Resume.pdf"
+    },
+
+    "application_settings": {
+      "platforms": ["linkedin", "indeed", "glassdoor", "ziprecruiter", "wellfound", "ashby", "greenhouse", "lever", "general_web"],
+      "max_applications_per_day": 50,
+      "min_match_score": 0.60,
+      "auto_apply": true,
+      "require_manual_confirmation": false,
+      "save_application_logs": true,
+      "skip_company_portals": true,
+      "notifications": {
+        "discord_webhook": "$DISCORD_WEBHOOK_URL",
+        "notify_on_apply": true,
+        "notify_on_skip_needs_input": true,
+        "include_skipped_job_links": true
+      }
+    },
+
+    "screening_answers": {
+      "why_leave_current_job": "Seeking full-time opportunities with strong engineering teams where I can grow and make direct impact",
+      "expected_start_date": "Available immediately / 2 weeks notice",
+      "salary_expectations": "Market rate, minimum $100,000 annually",
+      "availability_for_interview": "Flexible schedule, available for interviews any time",
+      "what_interests_you": "I'm drawn to companies building impactful products with strong engineering culture and opportunities for technical growth",
+      "years_of_experience": "4 years of professional software engineering experience",
+      "work_authorization": "US Citizen, no sponsorship required",
+      "willing_to_relocate": "Based in San Francisco, open to SF Bay Area and remote"
+    }
+  },
+
+  "search_criteria": {
+    "job_titles": [
+      "Software Engineer",
+      "Software Developer",
+      "Full Stack Engineer",
+      "Backend Engineer",
+      "Frontend Engineer",
+      "AI Engineer",
+      "ML Engineer",
+      "LLM Engineer",
+      "Platform Engineer",
+      "Application Developer"
+    ],
+    "keywords_preferred": ["python", "typescript", "react", "node", "aws", "ai", "llm", "fullstack", "full-stack"],
+    "keywords_excluded": [],
+    "locations": [
+      {
+        "city": "San Francisco",
+        "state": "CA",
+        "radius_miles": 30,
+        "preferred": true
+      },
+      {
+        "city": "Menlo Park",
+        "state": "CA"
+      },
+      {
+        "remote": true
+      }
+    ],
+    "experience_levels": ["entry-level", "mid-level"],
+    "skip_if": {
+      "requires_company_portal": true,
+      "requires_account_creation": true,
+      "requires_security_clearance": true
+    },
+    "company_blacklist": []
+  },
+
+  "resume_tailoring": {
+    "strategy": "hybrid",
+    "format": "clean_minimal_ats",
+    "max_pages": 1,
+    "approach": {
+      "backend_infra": "Lead with Python, AWS Lambda, Ricoh + Mercor experience. Emphasize data processing scale (150M+ data points) and system reliability (99.9% uptime)",
+      "fullstack_frontend": "Lead with React, TypeScript, Node.js. Highlight CoChat.io MVP, Paper Invoice (React Native), and GamesAdFree",
+      "ai_ml": "Lead with AI training data experience (Mercor), RAG, OpenAI/Gemini, AI certifications. Emphasize code quality for frontier labs",
+      "startup": "Lead with Founder experience (CoChat.io), rapid shipping (7-day App Store launch), 0-to-1 development, cross-functional leadership",
+      "general": "Balanced emphasis across all experience, prioritize most relevant matches to job description"
+    }
+  },
+
+  "tracking": {
+    "applications_file": "/Users/wintongee/Desktop/Projects/JobClaw/applications.csv",
+    "skipped_jobs_file": "/Users/wintongee/Desktop/Projects/JobClaw/skipped_jobs.csv"
+  }
+}

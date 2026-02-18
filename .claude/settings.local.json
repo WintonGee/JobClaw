@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:lobehub.com)",
+      "WebFetch(domain:playbooks.com)",
+      "WebFetch(domain:ohmyopenclaw.ai)",
+      "Bash(node --version:*)",
+      "Bash(npm:*)",
+      "Bash(openclaw --version:*)",
+      "Bash(openclaw onboard:*)",
+      "WebFetch(domain:docs.openclaw.ai)",
+      "Bash(docker:*)",
+      "Bash(chmod:*)",
+      "Bash(openclaw security audit:*)",
+      "Bash(source:*)",
+      "Bash(curl:*)",
+      "Bash(printf:*)",
+      "Bash(python3 -c \"\nimport urllib.request, json\ndata = json.dumps\\({''content'': ''JobClaw connected! Notifications will appear here.'', ''username'': ''JobClaw Bot''}\\).encode\\(''utf-8''\\)\nreq = urllib.request.Request\\(''https://discord.com/api/webhooks/1473401961784148069/ccLe8njmCM1qnpQRt_xpTQYCKQzLmREgeRgpvuxfBy5FV4wSUIayy4vzR_YTYkiRMmmi'', data=data, headers={''Content-Type'': ''application/json''}\\)\nresp = urllib.request.urlopen\\(req\\)\nprint\\(f''Status: {resp.status}''\\)\n\")",
+      "Bash(python3 << 'PYEOF'\nimport urllib.request, json\n\nurl = \"https://discord.com/api/webhooks/1473401961784148069/ccLe8njmCM1qnpQRt_xpTQYCKQzLmREgeRgpvuxfBy5FV4wSUIayy4vzR_YTYkiRMmmi\"\npayload = {\"content\": \"JobClaw connected!\", \"username\": \"JobClaw Bot\"}\ndata = json.dumps\\(payload\\).encode\\(\"utf-8\"\\)\nreq = urllib.request.Request\\(url, data=data, headers={\"Content-Type\": \"application/json\"}, method=\"POST\"\\)\ntry:\n    resp = urllib.request.urlopen\\(req\\)\n    print\\(f\"Status: {resp.status}\"\\)\nexcept urllib.error.HTTPError as e:\n    print\\(f\"Error: {e.code} {e.reason}\"\\)\n    print\\(f\"Response: {e.read\\(\\).decode\\(\\)}\"\\)\nPYEOF)",
+      "Bash(python3 << 'PYEOF'\nimport urllib.request, json\n\nurl = \"https://discord.com/api/webhooks/1473401961784148069/ccLe8njmCM1qnpQRt_xpTQYCKQzLmREgeRgpvuxfBy5FV4wSUIayy4vzR_YTYkiRMmmi\"\npayload = {\"content\": \"JobClaw connected!\", \"username\": \"JobClaw Bot\"}\ndata = json.dumps\\(payload\\).encode\\(\"utf-8\"\\)\nreq = urllib.request.Request\\(url, data=data, method=\"POST\"\\)\nreq.add_header\\(\"Content-Type\", \"application/json\"\\)\nreq.add_header\\(\"User-Agent\", \"JobClaw/1.0\"\\)\ntry:\n    resp = urllib.request.urlopen\\(req\\)\n    print\\(f\"Status: {resp.status}\"\\)\n    print\\(\"Message sent successfully!\"\\)\nexcept urllib.error.HTTPError as e:\n    print\\(f\"Error: {e.code} {e.reason}\"\\)\n    body = e.read\\(\\).decode\\(\\)\n    print\\(f\"Response: {body}\"\\)\nPYEOF)",
+      "Bash(python3:*)",
+      "Bash(pip3 list:*)",
+      "Bash(pip install:*)"
+    ]
+  }
+}

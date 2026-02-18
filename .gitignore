@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Application data
+applications.csv
+skipped_jobs.csv
+application_results.json
+run_state.json
+
+# Generated resumes
+generated_resumes/
+
+# Sessions & dry runs
+.sessions/
+dry_runs/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# OS files
+.DS_Store

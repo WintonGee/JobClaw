@@ -56,6 +56,7 @@ class ApplicationSettings(BaseModel):
     require_manual_confirmation: bool = False
     save_application_logs: bool = True
     skip_company_portals: bool = True
+    agentmail_inbox: str = ""  # AgentMail address used in application forms (e.g. winton@jobclaw.agentmail.to)
     notifications: NotificationsConfig = NotificationsConfig()
 
 
@@ -137,6 +138,8 @@ class JobClawConfig(BaseModel):
 class EnvConfig(BaseModel):
     discord_webhook_url: str = ""
     anthropic_api_key: str = ""
+    agentmail_api_key: str = ""
+    exa_api_key: str = ""
 
 
 def load_env(project_root: Optional[Path] = None) -> EnvConfig:
@@ -150,6 +153,8 @@ def load_env(project_root: Optional[Path] = None) -> EnvConfig:
     return EnvConfig(
         discord_webhook_url=os.getenv("DISCORD_WEBHOOK_URL", ""),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
+        agentmail_api_key=os.getenv("AGENTMAIL_API_KEY", ""),
+        exa_api_key=os.getenv("EXA_API_KEY", ""),
     )
 
 

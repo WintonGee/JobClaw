@@ -13,7 +13,6 @@
       "portfolio_url": "https://wintongee.com",
       "github_url": null
     },
-
     "work_authorization": {
       "authorized_to_work_us": true,
       "requires_visa_sponsorship": false,
@@ -21,7 +20,6 @@
       "willing_to_relocate": false,
       "open_to_remote": true
     },
-
     "experience": {
       "years_total": 4,
       "current_title": "Software Engineer",
@@ -98,7 +96,6 @@
         }
       ]
     },
-
     "education": {
       "degrees": [
         {
@@ -115,36 +112,91 @@
         }
       ]
     },
-
     "skills": {
-      "programming_languages": ["Python", "TypeScript", "JavaScript", "Java", "SQL"],
-      "frameworks": ["React", "React Native", "Node.js"],
-      "infrastructure": ["AWS Lambda", "AWS CloudWatch", "AWS DynamoDB", "AWS S3", "PostgreSQL", "Supabase", "Cloudflare"],
-      "ai_tools": ["OpenAI", "Gemini", "RAG", "Claude Code", "Cursor", "Antigravity"],
-      "certifications": ["Google AI Essentials (2025)", "IBM AI Essentials V2 (2025)"],
-      "soft_skills": ["Technical Leadership", "0-to-1 Product Development", "Cross-functional Team Management", "AI-native Development"]
+      "programming_languages": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "SQL"
+      ],
+      "frameworks": [
+        "React",
+        "React Native",
+        "Node.js"
+      ],
+      "infrastructure": [
+        "AWS Lambda",
+        "AWS CloudWatch",
+        "AWS DynamoDB",
+        "AWS S3",
+        "PostgreSQL",
+        "Supabase",
+        "Cloudflare"
+      ],
+      "ai_tools": [
+        "OpenAI",
+        "Gemini",
+        "RAG",
+        "Claude Code",
+        "Cursor",
+        "Antigravity"
+      ],
+      "certifications": [
+        "Google AI Essentials (2025)",
+        "IBM AI Essentials V2 (2025)"
+      ],
+      "soft_skills": [
+        "Technical Leadership",
+        "0-to-1 Product Development",
+        "Cross-functional Team Management",
+        "AI-native Development"
+      ]
     },
-
     "preferences": {
-      "job_types": ["full-time"],
-      "work_arrangement": ["remote", "hybrid", "on-site"],
+      "job_types": [
+        "full-time"
+      ],
+      "work_arrangement": [
+        "remote",
+        "hybrid",
+        "on-site"
+      ],
       "salary_expectations": {
         "minimum": 100000,
         "currency": "USD",
         "period": "annual"
       },
-      "preferred_company_sizes": ["startup", "mid-size", "enterprise"],
-      "industries_of_interest": ["Technology", "AI/ML", "SaaS", "Fintech", "Developer Tools"]
+      "preferred_company_sizes": [
+        "startup",
+        "mid-size",
+        "enterprise"
+      ],
+      "industries_of_interest": [
+        "Technology",
+        "AI/ML",
+        "SaaS",
+        "Fintech",
+        "Developer Tools"
+      ]
     },
-
     "documents": {
       "resume_path": "/Users/wintongee/Desktop/Projects/JobClaw/Winton_Gee_Resume.pdf"
     },
-
     "application_settings": {
-      "platforms": ["linkedin", "indeed", "glassdoor", "ziprecruiter", "wellfound", "ashby", "greenhouse", "lever", "general_web"],
+      "platforms": [
+        "linkedin",
+        "indeed",
+        "glassdoor",
+        "ziprecruiter",
+        "wellfound",
+        "ashby",
+        "greenhouse",
+        "lever",
+        "general_web"
+      ],
       "max_applications_per_day": 50,
-      "min_match_score": 0.60,
+      "min_match_score": 0.6,
       "auto_apply": true,
       "require_manual_confirmation": false,
       "save_application_logs": true,
@@ -154,9 +206,9 @@
         "notify_on_apply": true,
         "notify_on_skip_needs_input": true,
         "include_skipped_job_links": true
-      }
+      },
+      "agentmail_inbox": "winton@agentmail.to"
     },
-
     "screening_answers": {
       "why_leave_current_job": "Seeking full-time opportunities with strong engineering teams where I can grow and make direct impact",
       "expected_start_date": "Available immediately / 2 weeks notice",
@@ -168,7 +220,6 @@
       "willing_to_relocate": "Based in San Francisco, open to SF Bay Area and remote"
     }
   },
-
   "search_criteria": {
     "job_titles": [
       "Software Engineer",
@@ -182,7 +233,17 @@
       "Platform Engineer",
       "Application Developer"
     ],
-    "keywords_preferred": ["python", "typescript", "react", "node", "aws", "ai", "llm", "fullstack", "full-stack"],
+    "keywords_preferred": [
+      "python",
+      "typescript",
+      "react",
+      "node",
+      "aws",
+      "ai",
+      "llm",
+      "fullstack",
+      "full-stack"
+    ],
     "keywords_excluded": [],
     "locations": [
       {
@@ -199,7 +260,10 @@
         "remote": true
       }
     ],
-    "experience_levels": ["entry-level", "mid-level"],
+    "experience_levels": [
+      "entry-level",
+      "mid-level"
+    ],
     "skip_if": {
       "requires_company_portal": true,
       "requires_account_creation": true,
@@ -207,7 +271,6 @@
     },
     "company_blacklist": []
   },
-
   "resume_tailoring": {
     "strategy": "hybrid",
     "format": "clean_minimal_ats",
@@ -220,7 +283,6 @@
       "general": "Balanced emphasis across all experience, prioritize most relevant matches to job description"
     }
   },
-
   "tracking": {
     "applications_file": "/Users/wintongee/Desktop/Projects/JobClaw/applications.csv",
     "skipped_jobs_file": "/Users/wintongee/Desktop/Projects/JobClaw/skipped_jobs.csv"

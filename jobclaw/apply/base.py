@@ -45,6 +45,22 @@ class BaseApplier(ABC):
         self.screening_answers = screening_answers
         self.dry_run = dry_run
 
+    @property
+    def _apply_email(self) -> str:
+        """Email to type into application forms.
+
+        Uses agentmail_inbox if configured so recruiter replies are agent-readable.
+        Falls back to personal email so nothing is ever blank.
+        """
+        settings = self.profile.get("application_settings", {})
+        agentmail = settings.get("agentmail_inbox", "") if isinstance(settings, dict) else getattr(settings, "agentmail_inbox", "")
+        if agentmail:
+            return agentmail
+        personal = self.profile.get("personal", {})
+        if isinstance(personal, dict):
+            return personal.get("email", "")
+        return getattr(personal, "email", "")
+
     @abstractmethod
     async def apply(
         self,

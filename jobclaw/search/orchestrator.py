@@ -15,6 +15,7 @@ from .ziprecruiter import ZipRecruiterSearcher
 from .wellfound import WellfoundSearcher
 from .ats_boards import ATSBoardSearcher
 from .web_search import WebSearcher
+from .exa_search import ExaDiscoverySearcher, enrich_with_descriptions, enrich_ashby_descriptions
 from ..tracking import get_applied_urls
 
 logger = logging.getLogger(__name__)
@@ -40,6 +41,7 @@ async def run_search(
     applications_file: Path,
     max_results_per_platform: int = 25,
     skip_company_portals: bool = True,
+    exa_api_key: str = "",
 ) -> list[JobListing]:
     """
     Run search across all specified platforms, deduplicate, and filter.
@@ -89,6 +91,20 @@ async def run_search(
         finally:
             await browser.close()
 
+    # Run Exa discovery outside the browser context (no browser needed)
+    if exa_api_key and "exa_ats" in platforms:
+        exa_searcher = ExaDiscoverySearcher(api_key=exa_api_key)
+        try:
+            exa_jobs = await exa_searcher.search(
+                job_titles=job_titles,
+                locations=locations,
+                keywords=keywords,
+                max_results=max_results_per_platform,
+            )
+            all_jobs.extend(exa_jobs)
+        except Exception as e:
+            logger.error(f"Exa discovery failed: {e}")
+
     # Deduplicate
     deduplicated = _deduplicate(all_jobs)
 
@@ -108,6 +124,11 @@ async def run_search(
         skipped = before - len(filtered)
         if skipped:
             logger.info(f"Filtered out {skipped} company portal jobs")
+
+    # Enrich missing descriptions via Exa (Greenhouse + Lever) and Ashby GraphQL
+    if exa_api_key:
+        await enrich_with_descriptions(filtered, api_key=exa_api_key)
+    await enrich_ashby_descriptions(filtered)
 
     logger.info(
         f"Search complete: {len(all_jobs)} total → {len(deduplicated)} unique → {len(filtered)} after filters"

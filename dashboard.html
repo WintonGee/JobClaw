@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobClaw Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --border:   #2a2d3a;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --green:    #22c55e;
+      --yellow:   #eab308;
+      --red:      #ef4444;
+      --blue:     #3b82f6;
+      --purple:   #a855f7;
+      --radius:   10px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    header h1 span { color: var(--blue); }
+
+    #last-updated {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .container { padding: 24px 28px; max-width: 1400px; margin: 0 auto; }
+
+    /* ── stat cards ─────────────────────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .stat-card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card .value { font-size: 32px; font-weight: 700; margin-top: 4px; }
+    .stat-card.green .value  { color: var(--green); }
+    .stat-card.blue .value   { color: var(--blue); }
+    .stat-card.purple .value { color: var(--purple); }
+    .stat-card.yellow .value { color: var(--yellow); }
+    .stat-card.red .value    { color: var(--red); }
+
+    /* ── tabs ───────────────────────────────────────────────────────────── */
+    .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+    .tab {
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+    }
+    .tab:hover { background: var(--surface); color: var(--text); }
+    .tab.active { background: var(--blue); color: #fff; }
+
+    /* ── filter bar ─────────────────────────────────────────────────────── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-bar input, .filter-bar select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .filter-bar input { flex: 1; min-width: 180px; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: var(--blue); }
+
+    /* ── table ──────────────────────────────────────────────────────────── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--text); }
+    th .sort-icon { margin-left: 4px; opacity: 0.4; }
+    th.sorted .sort-icon { opacity: 1; color: var(--blue); }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-bar .bar {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      width: 60px;
+      overflow: hidden;
+    }
+    .score-bar .fill { height: 100%; border-radius: 3px; background: var(--blue); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge.applied    { background: #1a3a5c; color: var(--blue); }
+    .badge.dry_run    { background: #1a2a1a; color: #6ee7b7; }
+    .badge.interview_requested, .badge.interview { background: #2d1a5c; color: var(--purple); }
+    .badge.rejected, .badge.rejection { background: #3a1a1a; color: var(--red); }
+    .badge.error      { background: #3a1a1a; color: #f87171; }
+    .badge.skipped    { background: #2a2200; color: var(--yellow); }
+
+    .platform-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      background: var(--border);
+      color: var(--muted);
+    }
+
+    a.job-link { color: var(--text); text-decoration: none; }
+    a.job-link:hover { color: var(--blue); text-decoration: underline; }
+
+    .empty-state {
+      padding: 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 32px; margin-bottom: 12px; }
+
+    /* ── status breakdown section ───────────────────────────────────────── */
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .breakdown-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .breakdown-item .bd-label { color: var(--muted); font-size: 12px; text-transform: capitalize; }
+    .breakdown-item .bd-count { font-size: 20px; font-weight: 700; color: var(--text); }
+
+    #loading { color: var(--muted); padding: 48px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Job<span>Claw</span></h1>
+  <span id="last-updated">Loading…</span>
+</header>
+
+<div class="container">
+
+  <!-- Stat cards -->
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card blue"><div class="label">Total Applied</div><div class="value" id="s-total">—</div></div>
+    <div class="stat-card green"><div class="label">Today</div><div class="value" id="s-today">—</div></div>
+    <div class="stat-card purple"><div class="label">Interviews</div><div class="value" id="s-interviews">—</div></div>
+    <div class="stat-card red"><div class="label">Rejections</div><div class="value" id="s-rejections">—</div></div>
+    <div class="stat-card yellow"><div class="label">Skipped</div><div class="value" id="s-skipped">—</div></div>
+    <div class="stat-card blue"><div class="label">Avg Score</div><div class="value" id="s-avg">—</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('applications')">Applications</button>
+    <button class="tab" onclick="switchTab('skipped')">Skipped</button>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <input id="search-input" type="text" placeholder="Filter by company or role…" oninput="renderTable()" />
+    <select id="status-filter" onchange="renderTable()">
+      <option value="">All statuses</option>
+      <option value="applied">Applied</option>
+      <option value="dry_run">Dry run</option>
+      <option value="interview_requested">Interview</option>
+      <option value="rejected">Rejected</option>
+      <option value="error">Error</option>
+    </select>
+    <select id="platform-filter" onchange="renderTable()">
+      <option value="">All platforms</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap" id="table-wrap">
+    <div id="loading">Loading data…</div>
+  </div>
+
+</div>
+
+<script>
+  let allApplications = [];
+  let allSkipped = [];
+  let currentTab = 'applications';
+  let sortCol = 'date';
+  let sortDir = -1; // -1 = desc
+
+  // ── fetch ────────────────────────────────────────────────────────────────
+
+  async function fetchAll() {
+    const [stats, apps, skipped] = await Promise.all([
+      fetch('/api/stats').then(r => r.json()),
+      fetch('/api/applications?limit=500').then(r => r.json()),
+      fetch('/api/skipped?limit=500').then(r => r.json()),
+    ]);
+    applyStats(stats);
+    allApplications = apps;
+    allSkipped = skipped;
+    populatePlatformFilter();
+    renderTable();
+    document.getElementById('last-updated').textContent =
+      'Updated ' + new Date().toLocaleTimeString();
+  }
+
+  function applyStats(s) {
+    document.getElementById('s-total').textContent = s.total_applied ?? 0;
+    document.getElementById('s-today').textContent = s.today_applied ?? 0;
+    document.getElementById('s-interviews').textContent = s.interviews ?? 0;
+    document.getElementById('s-rejections').textContent = s.rejections ?? 0;
+    document.getElementById('s-skipped').textContent = s.total_skipped ?? 0;
+    document.getElementById('s-avg').textContent = s.avg_score
+      ? (s.avg_score * 100).toFixed(0) + '%'
+      : '—';
+  }
+
+  function populatePlatformFilter() {
+    const platforms = [...new Set(allApplications.map(r => r.platform).filter(Boolean))].sort();
+    const sel = document.getElementById('platform-filter');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All platforms</option>' +
+      platforms.map(p => `<option value="${p}">${p}</option>`).join('');
+    sel.value = current;
+  }
+
+  // ── tabs ─────────────────────────────────────────────────────────────────
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      el.classList.toggle('active', (i === 0 && tab === 'applications') || (i === 1 && tab === 'skipped'));
+    });
+    document.getElementById('status-filter').style.display =
+      tab === 'applications' ? '' : 'none';
+    document.getElementById('platform-filter').style.display = '';
+    renderTable();
+  }
+
+  // ── render ────────────────────────────────────────────────────────────────
+
+  function renderTable() {
+    const query = document.getElementById('search-input').value.toLowerCase();
+    const statusF = document.getElementById('status-filter').value;
+    const platformF = document.getElementById('platform-filter').value;
+
+    let rows = currentTab === 'applications' ? allApplications : allSkipped;
+
+    if (query) {
+      rows = rows.filter(r =>
+        (r.company || '').toLowerCase().includes(query) ||
+        (r.role || '').toLowerCase().includes(query)
+      );
+    }
+    if (statusF && currentTab === 'applications') {
+      rows = rows.filter(r => r.status === statusF);
+    }
+    if (platformF) {
+      rows = rows.filter(r => r.platform === platformF);
+    }
+
+    // Sort
+    rows = [...rows].sort((a, b) => {
+      let av = a[sortCol] ?? '', bv = b[sortCol] ?? '';
+      if (typeof av === 'number') return sortDir * (av - bv);
+      return sortDir * String(av).localeCompare(String(bv));
+    });
+
+    const wrap = document.getElementById('table-wrap');
+    if (!rows.length) {
+      wrap.innerHTML = `<div class="empty-state"><div class="icon">📭</div>No ${currentTab} found</div>`;
+      return;
+    }
+
+    if (currentTab === 'applications') {
+      wrap.innerHTML = buildApplicationsTable(rows);
+    } else {
+      wrap.innerHTML = buildSkippedTable(rows);
+    }
+  }
+
+  function buildApplicationsTable(rows) {
+    const cols = [
+      { key: 'date', label: 'Date' },
+      { key: 'company', label: 'Company' },
+      { key: 'role', label: 'Role' },
+      { key: 'platform', label: 'Platform' },
+      { key: 'match_score', label: 'Score' },
+      { key: 'status', label: 'Status' },
+      { key: 'notes', label: 'Notes' },
+    ];
+
+    const header = cols.map(c => {
+      const sorted = sortCol === c.key;
+      const icon = sorted ? (sortDir === 1 ? '↑' : '↓') : '↕';
+      return `<th class="${sorted ? 'sorted' : ''}" onclick="sortBy('${c.key}')">
+        ${c.label} <span class="sort-icon">${icon}</span>
+      </th>`;
+    }).join('');
+
+    const body = rows.map(r => {
+      const score = parseFloat(r.match_score || 0);
+      const pct = Math.round(score * 100);
+      const date = r.date ? r.date.slice(0, 16) : '—';
+      const status = r.status || 'applied';
+      return `<tr>
+        <td style="color:var(--muted);white-space:nowrap">${date}</td>
+        <td><strong>${esc(r.company)}</strong></td>
+        <td><a class="job-link" href="${esc(r.job_url)}" target="_blank">${esc(r.role)}</a></td>
+        <td><span class="platform-badge">${esc(r.platform)}</span></td>
+        <td>
+          <div class="score-bar">
+            <span style="min-width:32px">${pct}%</span>
+            <div class="bar"><div class="fill" style="width:${pct}%;background:${scoreColor(score)}"></div></div>
+          </div>
+        </td>
+        <td><span class="badge ${esc(status)}">${esc(status)}</span></td>
+        <td style="color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.notes || '')}</td>
+      </tr>`;
+    }).join('');
+
+    return `<table><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function buildSkippedTable(rows) {
+    const cols = [
+      { key: 'date', label: 'Date' },
+      { key: 'company', label: 'Company' },
+      { key: 'role', label: 'Role' },
+      { key: 'platform', label: 'Platform' },
+      { key: 'skip_reason', label: 'Reason' },
+    ];
+
+    const header = cols.map(c => {
+      const sorted = sortCol === c.key;
+      const icon = sorted ? (sortDir === 1 ? '↑' : '↓') : '↕';
+      return `<th class="${sorted ? 'sorted' : ''}" onclick="sortBy('${c.key}')">
+        ${c.label} <span class="sort-icon">${icon}</span>
+      </th>`;
+    }).join('');
+
+    const body = rows.map(r => {
+      const date = r.date ? r.date.slice(0, 16) : '—';
+      return `<tr>
+        <td style="color:var(--muted);white-space:nowrap">${date}</td>
+        <td><strong>${esc(r.company)}</strong></td>
+        <td><a class="job-link" href="${esc(r.job_url)}" target="_blank">${esc(r.role)}</a></td>
+        <td><span class="platform-badge">${esc(r.platform)}</span></td>
+        <td style="color:var(--muted)">${esc(r.skip_reason || '')}</td>
+      </tr>`;
+    }).join('');
+
+    return `<table><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  // ── sort ──────────────────────────────────────────────────────────────────
+
+  function sortBy(col) {
+    if (sortCol === col) sortDir *= -1;
+    else { sortCol = col; sortDir = -1; }
+    renderTable();
+  }
+
+  // ── utils ─────────────────────────────────────────────────────────────────
+
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function scoreColor(score) {
+    if (score >= 0.8) return '#22c55e';
+    if (score >= 0.65) return '#3b82f6';
+    if (score >= 0.5) return '#eab308';
+    return '#ef4444';
+  }
+
+  // ── init ──────────────────────────────────────────────────────────────────
+
+  fetchAll();
+  setInterval(fetchAll, 30000); // auto-refresh every 30 seconds
+</script>
+
+</body>
+</html>

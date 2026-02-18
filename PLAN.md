@@ -492,7 +492,7 @@ Skipped live API test (no `ANTHROPIC_API_KEY` in `.env` yet). Code is complete a
 
 ---
 
-## Phase 5: Application Submission — IN PROGRESS
+## Phase 5: Application Submission — COMPLETED
 
 **Goal:** Fill forms and submit applications via LinkedIn Easy Apply, Indeed Apply, and ATS native forms. Supports dry-run mode (fill forms + screenshot, don't submit).
 
@@ -681,12 +681,15 @@ Command-line interface with argparse:
 | 2. Job Search | **COMPLETED** | 7 platform searchers + orchestrator, tested with real jobs |
 | 3. Job Matching | **COMPLETED** | Claude Haiku scorer + prompts (awaiting API key for live test) |
 | 4. Resume Tailoring | **COMPLETED** | 5-strategy tailor + PDF generator, verified all 5 render correctly |
-| 5. Application Submit | **IN PROGRESS** | base.py done; linkedin.py, indeed.py, ats_apply.py, question_answerer.py, session_manager.py pending |
+| 5. Application Submit | **COMPLETED** | session_manager.py, question_answerer.py, linkedin.py, indeed.py, ats_apply.py — dry-run + live modes |
+| 5b. AgentMail Integration | **COMPLETED** | email_monitor.py — polls inbox, classifies replies, updates CSV status, Discord notifications |
 | 6. Full Pipeline | **PENDING** | orchestrator.py, state.py, safeguards.py, run.py |
 
 ## Environment Setup Required
 
 1. Add `ANTHROPIC_API_KEY=sk-ant-...` to `.env` (for Phase 3 scoring)
-2. Run `pip install -r requirements.txt`
+2. Add `AGENTMAIL_API_KEY=...` to `.env` (for email monitoring)
+3. Add `agentmail_inbox` to `profile.json` under `application_settings` (e.g. `"openclaw@agentmail.to"`)
+4. Run `pip install -r requirements.txt`
 3. Run `playwright install chromium`
 4. First run: manually log into LinkedIn + Indeed in the Playwright browser to save session cookies

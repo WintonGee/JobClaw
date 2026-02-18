@@ -20,7 +20,14 @@
       "Bash(python3 << 'PYEOF'\nimport urllib.request, json\n\nurl = \"https://discord.com/api/webhooks/1473401961784148069/ccLe8njmCM1qnpQRt_xpTQYCKQzLmREgeRgpvuxfBy5FV4wSUIayy4vzR_YTYkiRMmmi\"\npayload = {\"content\": \"JobClaw connected!\", \"username\": \"JobClaw Bot\"}\ndata = json.dumps\\(payload\\).encode\\(\"utf-8\"\\)\nreq = urllib.request.Request\\(url, data=data, method=\"POST\"\\)\nreq.add_header\\(\"Content-Type\", \"application/json\"\\)\nreq.add_header\\(\"User-Agent\", \"JobClaw/1.0\"\\)\ntry:\n    resp = urllib.request.urlopen\\(req\\)\n    print\\(f\"Status: {resp.status}\"\\)\n    print\\(\"Message sent successfully!\"\\)\nexcept urllib.error.HTTPError as e:\n    print\\(f\"Error: {e.code} {e.reason}\"\\)\n    body = e.read\\(\\).decode\\(\\)\n    print\\(f\"Response: {body}\"\\)\nPYEOF)",
       "Bash(python3:*)",
       "Bash(pip3 list:*)",
-      "Bash(pip install:*)"
+      "Bash(pip install:*)",
+      "WebFetch(domain:docs.agentmail.to)",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:exa.ai)",
+      "WebFetch(domain:docs.exa.ai)",
+      "Bash(python:*)",
+      "Bash(make:*)",
+      "Bash(/Users/wintongee/Desktop/Projects/JobClaw/Makefile:*)"
     ]
   }
 }
